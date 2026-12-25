@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChaseLess — Stop Chasing Clients for Assets & Approvals</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#0a0a0c] text-zinc-100 font-sans antialiased selection:bg-blue-500/30">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 border-b border-zinc-800/80 bg-[#0a0a0c]/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2 font-bold text-lg tracking-tight">
+        <span class="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center text-white text-sm">C</span>
+        <span>ChaseLess</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-6 text-sm text-zinc-400">
+        <a href="#demo" class="hover:text-white transition">Live Demo</a>
+        <a href="#templates" class="hover:text-white transition">Free Templates</a>
+        <a href="#pricing" class="hover:text-white transition">Pricing</a>
+      </div>
+      <a href="#pricing" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition">
+        Start Free
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="max-w-4xl mx-auto px-5 pt-20 pb-16 text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium mb-6">
+      <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+      Built for Design, Marketing & Video Agencies
+    </div>
+    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight text-white">
+      Stop chasing clients for <span class="text-blue-500">assets & approvals</span>.
+    </h1>
+    <p class="mt-5 text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+      Send one no-login Magic Link checklist. Clients upload files, paste Drive links, and sign off on drafts—while ChaseLess automatically sends polite reminders until it’s 100% done.
+    </p>
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a href="#demo" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold transition">
+        Try the Live Magic Link Demo
+      </a>
+      <a href="#templates" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 font-medium transition">
+        Browse Free Templates
+      </a>
+    </div>
+  </header>
+
+  <!-- Interactive Magic Link Demo -->
+  <section id="demo" class="max-w-4xl mx-auto px-5 pb-24">
+    <div class="rounded-2xl border border-zinc-800 bg-zinc-950/90 shadow-2xl overflow-hidden">
+      <!-- Demo Header / Switcher -->
+      <div class="border-b border-zinc-800 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-zinc-900/40">
+        <div>
+          <span class="text-xs uppercase tracking-wider text-blue-400 font-semibold">Interactive Client View</span>
+          <h2 class="text-base font-semibold text-white">No login required — try checking items off below</h2>
+        </div>
+        <div class="flex bg-zinc-950 p-1 rounded-lg border border-zinc-800 text-xs font-medium">
+          <button onclick="loadDemo('design')" id="tab-design" class="px-3 py-1.5 rounded-md bg-blue-600 text-white transition">Design</button>
+          <button onclick="loadDemo('marketing')" id="tab-marketing" class="px-3 py-1.5 rounded-md text-zinc-400 hover:text-white transition">Marketing</button>
+          <button onclick="loadDemo('video')" id="tab-video" class="px-3 py-1.5 rounded-md text-zinc-400 hover:text-white transition">Video</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="px-6 pt-6">
+        <div class="flex items-center justify-between text-sm mb-2">
+          <span id="demo-title" class="font-semibold text-white">Website Onboarding Checklist</span>
+          <span id="demo-progress-text" class="text-blue-400 font-semibold">0 / 4 completed</span>
+        </div>
+        <div class="w-full h-2.5 bg-zinc-900 rounded-full overflow-hidden border border-zinc-800">
+          <div id="demo-progress-bar" class="h-full bg-blue-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Checklist Items -->
+      <div id="demo-items" class="p-6 space-y-3"></div>
+
+      <!-- Completion Banner -->
+      <div id="demo-complete" class="hidden mx-6 mb-6 p-4 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-300 text-sm flex items-center justify-between">
+        <span>All assets & approvals received! Automated reminders paused and agency notified.</span>
+        <button onclick="resetDemo()" class="text-xs underline hover:text-white ml-4">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Templates Section (Lead Magnets) -->
+  <section id="templates" class="max-w-6xl mx-auto px-5 pb-24">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-white">Free Agency Onboarding Templates</h2>
+      <p class="text-zinc-400 mt-2">Copy these proven checklists for free—or turn them into automated links with ChaseLess.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Card 1 -->
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-6 flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider">Web & Brand</span>
+          <h3 class="text-xl font-bold text-white mt-2">Design Onboarding Kit</h3>
+          <ul class="mt-4 space-y-2 text-sm text-zinc-400">
+            <li>• Primary vector logo (.SVG/.AI)</li>
+            <li>• Brand colors & font licenses</li>
+            <li>• Core page copy (Google Doc)</li>
+            <li>• Domain & CMS collaborator invite</li>
+            <li>• Final mockup sign-off</li>
+          </ul>
+        </div>
+        <button onclick="copyTemplate('design', this)" class="mt-6 w-full py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-sm font-medium text-white transition">
+          Copy Checklist
+        </button>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-6 flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider">Paid Ads & SEO</span>
+          <h3 class="text-xl font-bold text-white mt-2">Marketing Client Intake</h3>
+          <ul class="mt-4 space-y-2 text-sm text-zinc-400">
+            <li>• Meta Business Suite partner access</li>
+            <li>• Google Ads & GA4 invite</li>
+            <li>• Hero offer & landing page URL</li>
+            <li>• Raw product photos / B-roll</li>
+            <li>• Ad copy & creative sign-off</li>
+          </ul>
+        </div>
+        <button onclick="copyTemplate('marketing', this)" class="mt-6 w-full py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-sm font-medium text-white transition">
+          Copy Checklist
+        </button>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-6 flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider">YouTube & Short-Form</span>
+          <h3 class="text-xl font-bold text-white mt-2">Video Approval Flow</h3>
+          <ul class="mt-4 space-y-2 text-sm text-zinc-400">
+            <li>• Raw footage Drive / Frame.io link</li>
+            <li>• External mic audio (.WAV/.MP3)</li>
+            <li>• Brand intro/outro graphics kit</li>
+            <li>• Rough cut pacing approval</li>
+            <li>• Thumbnail & final export sign-off</li>
+          </ul>
+        </div>
+        <button onclick="copyTemplate('video', this)" class="mt-6 w-full py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-sm font-medium text-white transition">
+          Copy Checklist
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="max-w-4xl mx-auto px-5 pb-24">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-white">Simple Agency Pricing</h2>
+      <p class="text-zinc-400 mt-2">Start free with your first client. Upgrade only when you save hours every week.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-8">
+        <h3 class="text-lg font-semibold text-white">Starter</h3>
+        <div class="mt-3 text-4xl font-extrabold text-white">$0<span class="text-base font-normal text-zinc-500">/mo</span></div>
+        <p class="text-sm text-zinc-400 mt-2">Test it on a real client with zero risk.</p>
+        <ul class="mt-6 space-y-3 text-sm text-zinc-300">
+          <li>✓ 1 active client Magic Link</li>
+          <li>✓ All 3 agency templates</li>
+          <li>✓ Manual reminder emails</li>
+        </ul>
+        <a href="#demo" class="mt-8 block text-center w-full py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white font-medium transition">
+          Try Live Demo
+        </a>
+      </div>
+
+      <div class="rounded-2xl border border-blue-500/50 bg-blue-950/20 p-8 relative">
+        <span class="absolute top-4 right-4 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-600 text-white">Popular</span>
+        <h3 class="text-lg font-semibold text-white">Agency Pro</h3>
+        <div class="mt-3 text-4xl font-extrabold text-white">$29<span class="text-base font-normal text-zinc-400">/mo</span></div>
+        <p class="text-sm text-zinc-400 mt-2">Everything you need to stop chasing clients.</p>
+        <ul class="mt-6 space-y-3 text-sm text-zinc-200">
+          <li>✓ Up to 15 active client Magic Links</li>
+          <li>✓ Automated 48-hour polite email nudges</li>
+          <li>✓ Custom agency logo on client pages</li>
+        </ul>
+        <button onclick="alert('Waitlist coming soon! Connect your Tally.so or Google Form link here.')" class="mt-8 w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold transition">
+          Join Founding Access
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800/80 py-8 text-center text-sm text-zinc-500">
+    © 2026 ChaseLess. Built for agencies who hate sending "just following up" emails.
+  </footer>
+
+  <script>
+    const demos = {
+      design: {
+        title: "Website Onboarding Checklist",
+        items: [
+          { label: "Upload Primary Logo (.SVG or .PNG)", note: "Vector format preferred", type: "check" },
+          { label: "Share Brand Colors & Copy Doc", note: "Paste Google Drive / Docs link", type: "link" },
+          { label: "Grant Domain Registrar Access", note: "Collaborator invite sent to agency", type: "check" },
+          { label: "Approve Homepage Wireframe", note: "Final sign-off before visual design", type: "approve" }
+        ]
+      },
+      marketing: {
+        title: "Paid Ads Client Intake",
+        items: [
+          { label: "Add Agency to Meta Business Suite", note: "Ad account, Page & Pixel", type: "check" },
+          { label: "Share Raw Product Photos / B-Roll", note: "Paste Google Drive / Dropbox link", type: "link" },
+          { label: "Confirm Target Landing Page URL", note: "Where ad traffic should go", type: "check" },
+          { label: "Approve Launch Ad Copy & Creatives", note: "Ready to turn on spend", type: "approve" }
+        ]
+      },
+      video: {
+        title: "Video Edit Approval Flow",
+        items: [
+          { label: "Upload Raw Footage & Audio", note: "Paste Drive / Frame.io folder link", type: "link" },
+          { label: "Include Motion Graphics / Brand Kit", note: "Intro, outro & brand fonts", type: "check" },
+          { label: "Approve Rough Cut Pacing", note: "Confirm cuts before color grading", type: "approve" },
+          { label: "Sign Off on Final Thumbnail & Title", note: "Ready to publish", type: "approve" }
+        ]
+      }
+    };
+
+    let currentTab = 'design';
+    let completed = new Set();
+
+    function loadDemo(tab) {
+      currentTab = tab;
+      completed.clear();
+      ['design', 'marketing', 'video'].forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        el.className = t === tab
+          ? 'px-3 py-1.5 rounded-md bg-blue-600 text-white transition'
+          : 'px-3 py-1.5 rounded-md text-zinc-400 hover:text-white transition';
+      });
+      renderItems();
+    }
+
+    function renderItems() {
+      const data = demos[currentTab];
+      document.getElementById('demo-title').textContent = data.title;
+      const container = document.getElementById('demo-items');
+      container.innerHTML = '';
+
+      data.items.forEach((item, idx) => {
+        const isDone = completed.has(idx);
+        const row = document.createElement('div');
+        row.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border transition ${
+          isDone ? 'border-blue-500/40 bg-blue-500/5' : 'border-zinc-800 bg-zinc-900/40'
+        }`;
+
+        const actionBtn = item.type === 'approve'
+          ? (isDone ? 'Approved ✓' : 'Approve Draft')
+          : (isDone ? 'Done ✓' : 'Mark Done');
+
+        row.innerHTML = `
+          <div>
+            <div class="font-medium text-sm ${isDone ? 'line-through text-zinc-400' : 'text-white'}">${item.label}</div>
+            <div class="text-xs text-zinc-500 mt-0.5">${item.note}</div>
+          </div>
+          <button onclick="toggleItem(${idx})" class="shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+            isDone
+              ? 'bg-blue-500/20 text-blue-300 border border-blue-500/30'
+              : 'bg-zinc-800 hover:bg-blue-600 text-white border border-zinc-700'
+          }">${actionBtn}</button>
+        `;
+        container.appendChild(row);
+      });
+
+      const pct = Math.round((completed.size / data.items.length) * 100);
+      document.getElementById('demo-progress-bar').style.width = `${pct}%`;
+      document.getElementById('demo-progress-text').textContent = `${completed.size} / ${data.items.length} completed`;
+      document.getElementById('demo-complete').classList.toggle('hidden', completed.size !== data.items.length);
+    }
+
+    function toggleItem(idx) {
+      if (completed.has(idx)) completed.delete(idx);
+      else completed.add(idx);
+      renderItems();
+    }
+
+    function resetDemo() {
+      completed.clear();
+      renderItems();
+    }
+
+    function copyTemplate(tab, btn) {
+      const data = demos[tab];
+      const text = `${data.title}\n\n` + data.items.map(i => `[ ] ${i.label} — ${i.note}`).join('\n');
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Copied to Clipboard ✓';
+        setTimeout(() => btn.textContent = old, 2000);
+      });
+    }
+
+    loadDemo('design');
+  </script>
+</body>
+</html>
