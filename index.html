@@ -197,7 +197,7 @@
           <li>✓ Automated 48-hour polite email nudges</li>
           <li>✓ Custom agency logo on client pages</li>
         </ul>
-        <button onclick="window.open('https://tally.so/r/2jryzA', '_blank')" class="mt-8 w-full rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 transition">
+        <button onclick="openWaitlist()" class="mt-8 w-full rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 transition">
           Join Founding Access
         </button>
       </div>
@@ -315,5 +315,77 @@
 
     loadDemo('design');
   </script>
+  <!-- Custom ChaseLess Waitlist Modal -->
+<div id="waitlistModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+  <div class="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-950 p-6 shadow-2xl relative">
+    <button onclick="closeWaitlist()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+    <h3 class="text-xl font-bold text-white">Join Founding Access</h3>
+    <p class="text-sm text-zinc-400 mt-1">No spam. We'll notify you as soon as early spots open.</p>
+
+    <form id="waitlistForm" class="mt-5 space-y-4">
+      <div>
+        <label class="block text-sm text-zinc-300 mb-1">Work email</label>
+        <input type="email" id="waitlistEmail" required placeholder="you@agency.com"
+          class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-blue-500 focus:outline-none">
+      </div>
+      <div>
+        <label class="block text-sm text-zinc-300 mb-1">What kind of agency do you run?</label>
+        <select id="waitlistAgency" required
+          class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none">
+          <option value="Design">Design</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Video">Video</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <button type="submit" id="waitlistSubmit"
+        class="w-full rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 transition">
+        Request Access →
+      </button>
+    </form>
+
+    <p id="waitlistSuccess" class="hidden mt-4 text-sm text-emerald-400 text-center font-medium">
+      ✓ You're on the list! We'll be in touch soon.
+    </p>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxxHNNSZ96KSonOqSryy2GQXVBD4T5JFWNX34EwWvAyEu_vQQSUTCkR1XXQ7rdlSVOJOg/exec";
+
+  function openWaitlist() {
+    document.getElementById('waitlistModal').classList.remove('hidden');
+  }
+  function closeWaitlist() {
+    document.getElementById('waitlistModal').classList.add('hidden');
+  }
+
+  document.getElementById('waitlistForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('waitlistSubmit');
+    btn.disabled = true;
+    btn.textContent = 'Joining...';
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: JSON.stringify({
+        email: document.getElementById('waitlistEmail').value,
+        agency: document.getElementById('waitlistAgency').value
+      })
+    }).then(() => {
+      document.getElementById('waitlistForm').classList.add('hidden');
+      document.getElementById('waitlistSuccess').classList.remove('hidden');
+      setTimeout(() => {
+        closeWaitlist();
+        document.getElementById('waitlistForm').reset();
+        document.getElementById('waitlistForm').classList.remove('hidden');
+        document.getElementById('waitlistSuccess').classList.add('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Request Access →';
+      }, 2000);
+    });
+  });
+</script>
 </body>
-</html>
+</html> 
